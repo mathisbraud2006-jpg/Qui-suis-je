@@ -1,0 +1,181 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.app { padding: 1.25rem 1rem; font-family: var(--font-sans); }
+.title { font-size: 1.6rem; font-weight: 500; color: var(--color-text-primary); text-align: center; margin-bottom: 4px; }
+.subtitle { font-size: 0.8rem; color: var(--color-text-secondary); text-align: center; margin-bottom: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.rules { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
+.rules b { color: var(--color-text-primary); }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 1.1rem; }
+.cbt { font-size: 0.78rem; font-weight: 500; padding: 5px 13px; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
+.cbt:hover { opacity: 0.8; transform: translateY(-1px); }
+.cbt.dim { opacity: 0.35; }
+.c-all  { background: #2C2C2A; color: #F1EFE8; border-color: #444441; }
+.c-cin  { background: #3C3489; color: #EEEDFE; border-color: #534AB7; }
+.c-spt  { background: #0F6E56; color: #E1F5EE; border-color: #1D9E75; }
+.c-mus  { background: #993C1D; color: #FAECE7; border-color: #D85A30; }
+.c-his  { background: #854F0B; color: #FAEEDA; border-color: #BA7517; }
+.c-fic  { background: #185FA5; color: #E6F1FB; border-color: #378ADD; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 1rem; }
+.draw-btn { font-size: 0.95rem; font-weight: 500; padding: 9px 26px; border-radius: 999px; border: none; background: #3C3489; color: #EEEDFE; cursor: pointer; transition: background 0.15s, transform 0.1s; }
+.draw-btn:hover { background: #534AB7; }
+.draw-btn:active { transform: scale(0.97); }
+.count { font-size: 0.78rem; color: var(--color-text-secondary); }
+.empty { text-align: center; padding: 2.5rem 1rem; color: var(--color-text-secondary); font-size: 0.9rem; }
+.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.1rem 1.1rem 0.9rem; animation: fi 0.3s ease; }
+@keyframes fi { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+.badge { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
+.b-cin { background: #EEEDFE; color: #3C3489; }
+.b-spt { background: #E1F5EE; color: #0F6E56; }
+.b-mus { background: #FAECE7; color: #993C1D; }
+.b-his { background: #FAEEDA; color: #854F0B; }
+.b-fic { background: #E6F1FB; color: #185FA5; }
+.ch { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 0.8rem; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 0.8rem; }
+.av { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.av-cin { background: #EEEDFE; }
+.av-spt { background: #E1F5EE; }
+.av-mus { background: #FAECE7; }
+.av-his { background: #FAEEDA; }
+.av-fic { background: #E6F1FB; }
+.cn { font-size: 1.25rem; font-weight: 500; color: var(--color-text-primary); line-height: 1.2; }
+.cr { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 2px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin-bottom: 0.8rem; }
+.field { display: flex; flex-direction: column; gap: 1px; }
+.field.full { grid-column: 1/-1; }
+.fl { font-size: 0.66rem; color: var(--color-text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+.fv { font-size: 0.81rem; color: var(--color-text-primary); line-height: 1.35; }
+.tgs { margin-bottom: 0.7rem; }
+.tl { font-size: 0.66rem; color: var(--color-text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+.tlist { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: 0.71rem; padding: 2px 8px; border-radius: 999px; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); }
+.bot { display: flex; align-items: center; gap: 8px; padding-top: 0.6rem; border-top: 0.5px solid var(--color-border-tertiary); }
+.dl { font-size: 0.66rem; color: var(--color-text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+.stars { display: flex; gap: 3px; }
+.st { width: 13px; height: 13px; border-radius: 2px; }
+.st-on { background: #EF9F27; }
+.st-off { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); }
+.hbtn { margin-left: auto; font-size: 0.73rem; padding: 3px 9px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); cursor: pointer; }
+.hbtn:hover { background: var(--color-background-secondary); }
+.hint { margin-top: 0.5rem; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.45rem 0.7rem; font-size: 0.79rem; color: var(--color-text-secondary); font-style: italic; display: none; }
+.hint.on { display: block; }
+</style>
+
+<h2 class="sr-only">Jeu Qui suis-je — fiches personnages pour animation camping</h2>
+<div class="app">
+  <div class="title">Qui suis-je ? 🏕️</div>
+  <div class="subtitle">Jeu d'animation camping · Oui / Non</div>
+  <div class="rules"><b>Règles :</b> L'anim pioche une carte et garde le nom secret. Les vacanciers posent des questions, l'anim répond <b>OUI</b> ou <b>NON</b> seulement. Premier à trouver gagne ! Utilisez l'indice si personne ne trouve après 10 questions.</div>
+  <div class="cats">
+    <button class="cbt c-all" onclick="setCat('all')">Tout</button>
+    <button class="cbt c-cin" onclick="setCat('cin')">Cinema / TV</button>
+    <button class="cbt c-spt" onclick="setCat('spt')">Sport</button>
+    <button class="cbt c-mus" onclick="setCat('mus')">Musique</button>
+    <button class="cbt c-his" onclick="setCat('his')">Histoire</button>
+    <button class="cbt c-fic" onclick="setCat('fic')">Fiction</button>
+  </div>
+  <div class="controls">
+    <button class="draw-btn" onclick="draw()">Piocher une fiche</button>
+    <span class="count" id="cnt"></span>
+  </div>
+  <div id="zone"><div class="empty">Selectionne une categorie et pioche une fiche !</div></div>
+</div>
+
+<script>
+var D = [
+  {cat:"cin",em:"🎬",name:"Hermione Granger",role:"Sorciere / Etudiante a Poudlard",origin:"Royaume-Uni (fiction)",era:"Annees 2000",genre:"Feminin",real:false,known:"Saga Harry Potter",tags:["sorciere","magie","livre","film","jeunesse"],diff:2,hint:"Meilleure eleve de sa classe, elle connait toujours la reponse."},
+  {cat:"cin",em:"🎬",name:"Dark Vador",role:"Seigneur Sith",origin:"Galaxie lointaine (fiction)",era:"Annees 70-80",genre:"Masculin",real:false,known:"Star Wars",tags:["vilain","espace","sabre laser","masque","SF"],diff:1,hint:"Son souffle mecanique est l'un des sons les plus reconnus du cinema."},
+  {cat:"cin",em:"🎬",name:"Marilyn Monroe",role:"Actrice / Icone pop",origin:"Etats-Unis",era:"Annees 50-60",genre:"Feminin",real:true,known:"Certains l'aiment chaud, Les Hommes preferent les blondes",tags:["actrice","blonde","glamour","chanteuse","icone"],diff:2,hint:"Elle a chante Happy Birthday au president Kennedy."},
+  {cat:"cin",em:"🎬",name:"Jack Sparrow",role:"Capitaine pirate",origin:"Caraibes (fiction)",era:"Annees 2000",genre:"Masculin",real:false,known:"Pirates des Caraibes",tags:["pirate","bateau","rum","aventure","film"],diff:1,hint:"Il se promene avec une boussole qui ne pointe pas le nord."},
+  {cat:"cin",em:"🎬",name:"Simba",role:"Roi lion / Prince",origin:"Afrique (fiction)",era:"Annees 90",genre:"Masculin",real:false,known:"Le Roi Lion (Disney)",tags:["disney","lion","royaute","anime","chant"],diff:1,hint:"Il a fui apres la mort de son pere avant de revenir pour reprendre son trone."},
+  {cat:"cin",em:"🎬",name:"Walter White",role:"Professeur de chimie devenu baron de la drogue",origin:"Nouveau-Mexique, USA (fiction)",era:"Annees 2000-2010",genre:"Masculin",real:false,known:"Breaking Bad",tags:["serie","chimie","criminel","calvitie"],diff:3,hint:"Il a commence a fabriquer de la drogue pour payer son traitement contre le cancer."},
+  {cat:"spt",em:"⚽",name:"Zinedine Zidane",role:"Footballeur / Entraineur",origin:"France (Marseille)",era:"1990-2006",genre:"Masculin",real:true,known:"Real Madrid, Equipe de France, Ballon d'Or",tags:["foot","champion du monde","legende","entraineur"],diff:1,hint:"Il a mis fin a sa carriere sur un coup de tete en finale de Coupe du Monde."},
+  {cat:"spt",em:"⚽",name:"Serena Williams",role:"Joueuse de tennis",origin:"Etats-Unis",era:"1995-2022",genre:"Feminin",real:true,known:"23 titres du Grand Chelem",tags:["tennis","Grand Chelem","championne","US Open"],diff:2,hint:"Elle a remporte un tournoi du Grand Chelem alors qu'elle etait enceinte."},
+  {cat:"spt",em:"⚽",name:"Michael Jordan",role:"Basketteur",origin:"Etats-Unis",era:"1984-2003",genre:"Masculin",real:true,known:"Chicago Bulls, 6x champion NBA",tags:["basket","NBA","Nike","Air Jordan","champion"],diff:1,hint:"Ses chaussures ont donne naissance a la marque Air Jordan."},
+  {cat:"spt",em:"⚽",name:"Usain Bolt",role:"Sprinter / Recordman du monde",origin:"Jamaique",era:"2002-2017",genre:"Masculin",real:true,known:"100m, 200m, triple double aux JO",tags:["sprint","record","Jamaique","JO","vitesse"],diff:1,hint:"Il est le seul homme a avoir detenu en meme temps les records du 100m et 200m."},
+  {cat:"spt",em:"⚽",name:"Kylian Mbappe",role:"Attaquant / Footballeur",origin:"France (Bondy)",era:"2016-present",genre:"Masculin",real:true,known:"PSG, Real Madrid, equipe de France",tags:["foot","vitesse","champion du monde","France"],diff:1,hint:"Il a donne l'integralite de sa prime de champion du monde a une association."},
+  {cat:"mus",em:"🎵",name:"Michael Jackson",role:"Chanteur / Roi de la Pop",origin:"Etats-Unis",era:"1964-2009",genre:"Masculin",real:true,known:"Thriller, Beat It, Billie Jean",tags:["pop","danse","moonwalk","icone","roi"],diff:1,hint:"Sa danse signature le moonwalk a ete montree pour la premiere fois a la TV en 1983."},
+  {cat:"mus",em:"🎵",name:"Edith Piaf",role:"Chanteuse / La Mome",origin:"France (Paris)",era:"1930-1963",genre:"Feminin",real:true,known:"La Vie en rose, Non je ne regrette rien",tags:["chanson francaise","Paris","voix","moineau"],diff:2,hint:"Elle a ete surnommee la Mome, ce qui signifie moineau en argot parisien."},
+  {cat:"mus",em:"🎵",name:"Freddie Mercury",role:"Chanteur / Frontman de Queen",origin:"Zanzibar / Royaume-Uni",era:"1970-1991",genre:"Masculin",real:true,known:"Bohemian Rhapsody, We Will Rock You",tags:["rock","Queen","voix","scene","moustache"],diff:2,hint:"Il a fonde le groupe Queen et est celebre pour ses performances sceniques spectaculaires."},
+  {cat:"mus",em:"🎵",name:"Taylor Swift",role:"Chanteuse / Compositrice",origin:"Etats-Unis",era:"2006-present",genre:"Feminin",real:true,known:"Shake It Off, Anti-Hero, Eras Tour",tags:["pop","country","fans","albums"],diff:1,hint:"Ses fans s'appellent les Swifties et elle cache des messages dans ses albums."},
+  {cat:"his",em:"📜",name:"Napoleon Bonaparte",role:"General / Empereur de France",origin:"France (Corse)",era:"1769-1821",genre:"Masculin",real:true,known:"Empire francais, Code civil, guerres napoleoniennes",tags:["empire","guerre","france","histoire","corse"],diff:1,hint:"On lui prete a tort d'etre tres petit, c'etait une erreur de conversion de mesures."},
+  {cat:"his",em:"📜",name:"Cleopatre",role:"Reine d'Egypte",origin:"Egypte (Alexandrie)",era:"69-30 av. J.-C.",genre:"Feminin",real:true,known:"Jules Cesar, Marc Antoine, Egypte antique",tags:["egypte","reine","antiquite","pharaon"],diff:2,hint:"Elle etait polyglotte et parlait au moins neuf langues differentes."},
+  {cat:"his",em:"📜",name:"Albert Einstein",role:"Physicien / Scientifique",origin:"Allemagne / Etats-Unis",era:"1879-1955",genre:"Masculin",real:true,known:"E=mc2, theorie de la relativite, prix Nobel",tags:["science","physique","genie","Nobel","relativite"],diff:1,hint:"Il a emigre aux Etats-Unis pour fuir le regime nazi en Allemagne."},
+  {cat:"his",em:"📜",name:"Marie Curie",role:"Physicienne / Chimiste",origin:"Pologne / France",era:"1867-1934",genre:"Feminin",real:true,known:"Radioactivite, 2 prix Nobel (physique et chimie)",tags:["science","Nobel","radioactivite","femme","pionnier"],diff:1,hint:"Elle est la seule personne a avoir remporte deux prix Nobel dans deux sciences differentes."},
+  {cat:"fic",em:"🧙",name:"Harry Potter",role:"Sorcier / L'Elu",origin:"Royaume-Uni (fiction)",era:"Annees 90-2000",genre:"Masculin",real:false,known:"Saga Harry Potter (J.K. Rowling)",tags:["sorcier","Poudlard","cicatrice","baguette","Voldemort"],diff:1,hint:"Il est ne le 31 juillet, meme jour que son autrice J.K. Rowling."},
+  {cat:"fic",em:"🧙",name:"Sherlock Holmes",role:"Detektive prive / Genie logique",origin:"Angleterre (fiction)",era:"Epoque victorienne",genre:"Masculin",real:false,known:"Arthur Conan Doyle, Le Chien des Baskerville",tags:["detective","pipe","Watson","mystere","deduction"],diff:2,hint:"Son adresse 221B Baker Street a Londres est aujourd'hui un musee."},
+  {cat:"fic",em:"🧙",name:"Elsa",role:"Reine aux pouvoirs de glace",origin:"Arendelle (fiction)",era:"Annees 2010",genre:"Feminin",real:false,known:"La Reine des Neiges (Disney)",tags:["disney","glace","magie","chanson","reine"],diff:1,hint:"Sa chanson phare a ete traduite dans plus de 42 langues."},
+  {cat:"fic",em:"🧙",name:"Batman",role:"Justicier / Milliardaire masque",origin:"Gotham City (fiction)",era:"Depuis 1939",genre:"Masculin",real:false,known:"DC Comics, films Tim Burton et Nolan",tags:["super-heros","masque","nuit","riche","gadgets"],diff:1,hint:"Il n'a aucun super-pouvoir, seulement sa fortune, son intelligence et sa condition physique."},
+  {cat:"fic",em:"🧙",name:"Asterix",role:"Guerrier gaulois / Heros",origin:"Gaule (fiction)",era:"Depuis 1959",genre:"Masculin",real:false,known:"BD Goscinny et Uderzo",tags:["gaulois","BD","potion magique","humour","romains"],diff:2,hint:"Sa force vient d'une potion magique preparee par le druide Panoramix."}
+];
+
+var cat = 'all';
+var used = [];
+
+function setCat(c) {
+  cat = c;
+  used = [];
+  document.querySelectorAll('.cbt').forEach(function(b) {
+    b.classList.toggle('dim', !b.classList.contains('c-' + c) && c !== 'all');
+  });
+  document.getElementById('zone').innerHTML = '<div class="empty">Pioche une fiche !</div>';
+  updateCount();
+}
+
+function pool() {
+  return D.filter(function(d, i) {
+    return (cat === 'all' || d.cat === cat) && used.indexOf(i) === -1;
+  });
+}
+
+function updateCount() {
+  var p = pool();
+  var total = D.filter(function(d) { return cat === 'all' || d.cat === cat; }).length;
+  document.getElementById('cnt').textContent = p.length + ' / ' + total + ' restantes';
+}
+
+function draw() {
+  var p = pool();
+  if (p.length === 0) {
+    used = [];
+    document.getElementById('zone').innerHTML = '<div class="empty">Toutes les fiches jouees ! Le paquet est remelange.</div>';
+    updateCount();
+    return;
+  }
+  var pick = p[Math.floor(Math.random() * p.length)];
+  used.push(D.indexOf(pick));
+  renderCard(pick);
+  updateCount();
+}
+
+function renderCard(p) {
+  var stars = '';
+  for (var i = 0; i < 3; i++) stars += '<div class="st ' + (i < p.diff ? 'st-on' : 'st-off') + '"></div>';
+  var tags = p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('');
+  var hid = 'h' + Date.now();
+  var catLabel = {cin:'Cinema / TV', spt:'Sport', mus:'Musique', his:'Histoire', fic:'Fiction'}[p.cat];
+  document.getElementById('zone').innerHTML =
+    '<div class="card">' +
+      '<span class="badge b-' + p.cat + '">' + p.em + ' ' + catLabel + '</span>' +
+      '<div class="ch">' +
+        '<div class="av av-' + p.cat + '">' + p.em + '</div>' +
+        '<div><div class="cn">' + p.name + '</div><div class="cr">' + p.role + '</div></div>' +
+      '</div>' +
+      '<div class="grid">' +
+        '<div class="field"><span class="fl">Origine</span><span class="fv">' + p.origin + '</span></div>' +
+        '<div class="field"><span class="fl">Epoque</span><span class="fv">' + p.era + '</span></div>' +
+        '<div class="field"><span class="fl">Genre</span><span class="fv">' + p.genre + '</span></div>' +
+        '<div class="field"><span class="fl">Reel ?</span><span class="fv">' + (p.real ? 'Oui, personne reelle' : 'Non, personnage fictif') + '</span></div>' +
+        '<div class="field full"><span class="fl">Connu(e) pour</span><span class="fv">' + p.known + '</span></div>' +
+      '</div>' +
+      '<div class="tgs"><div class="tl">Mots-cles</div><div class="tlist">' + tags + '</div></div>' +
+      '<div class="bot">' +
+        '<span class="dl">Difficulte</span>' +
+        '<div class="stars">' + stars + '</div>' +
+        '<button class="hbtn" onclick="document.getElementById(\'' + hid + '\').classList.toggle(\'on\')">Indice</button>' +
+      '</div>' +
+      '<div class="hint" id="' + hid + '">' + p.hint + '</div>' +
+    '</div>';
+}
+
+updateCount();
+</script>
