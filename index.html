@@ -1,181 +1,325 @@
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-.app { padding: 1.25rem 1rem; font-family: var(--font-sans); }
-.title { font-size: 1.6rem; font-weight: 500; color: var(--color-text-primary); text-align: center; margin-bottom: 4px; }
-.subtitle { font-size: 0.8rem; color: var(--color-text-secondary); text-align: center; margin-bottom: 1rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.rules { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 0.75rem 1rem; font-size: 0.82rem; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 1.25rem; }
-.rules b { color: var(--color-text-primary); }
-.cats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 1.1rem; }
-.cbt { font-size: 0.78rem; font-weight: 500; padding: 5px 13px; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer; transition: opacity 0.15s, transform 0.1s; }
-.cbt:hover { opacity: 0.8; transform: translateY(-1px); }
-.cbt.dim { opacity: 0.35; }
-.c-all  { background: #2C2C2A; color: #F1EFE8; border-color: #444441; }
-.c-cin  { background: #3C3489; color: #EEEDFE; border-color: #534AB7; }
-.c-spt  { background: #0F6E56; color: #E1F5EE; border-color: #1D9E75; }
-.c-mus  { background: #993C1D; color: #FAECE7; border-color: #D85A30; }
-.c-his  { background: #854F0B; color: #FAEEDA; border-color: #BA7517; }
-.c-fic  { background: #185FA5; color: #E6F1FB; border-color: #378ADD; }
-.controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 1rem; }
-.draw-btn { font-size: 0.95rem; font-weight: 500; padding: 9px 26px; border-radius: 999px; border: none; background: #3C3489; color: #EEEDFE; cursor: pointer; transition: background 0.15s, transform 0.1s; }
-.draw-btn:hover { background: #534AB7; }
+body { font-family: var(--font-sans, system-ui, sans-serif); background: transparent; }
+.wrap { padding: 1.25rem 1rem 2rem; }
+.hero { text-align: center; margin-bottom: 1.1rem; }
+.hero-title { font-size: 1.85rem; font-weight: 600; color: var(--color-text-primary, #111); letter-spacing: -0.02em; }
+.hero-sub { font-size: 0.72rem; color: var(--color-text-tertiary, #888); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 3px; }
+.rules { background: var(--color-background-secondary, #f5f5f3); border: 0.5px solid var(--color-border-tertiary, #ddd); border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 1.1rem; font-size: 0.78rem; color: var(--color-text-secondary, #555); line-height: 1.6; }
+.rules b { color: var(--color-text-primary, #111); }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 1rem; }
+.cbt { font-size: 0.74rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; border: 1.5px solid transparent; cursor: pointer; transition: all 0.15s; }
+.cbt:hover { transform: translateY(-1px); opacity: 0.85; }
+.cbt.dim { opacity: 0.22; }
+.c-all { background:#2C2C2A; color:#F1EFE8; border-color:#5F5E5A; }
+.c-cin { background:#26215C; color:#EEEDFE; border-color:#534AB7; }
+.c-spt { background:#085041; color:#E1F5EE; border-color:#1D9E75; }
+.c-mus { background:#712B13; color:#FAECE7; border-color:#D85A30; }
+.c-his { background:#633806; color:#FAEEDA; border-color:#BA7517; }
+.c-fic { background:#0C447C; color:#E6F1FB; border-color:#378ADD; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 1.1rem; }
+.draw-btn { font-size: 0.9rem; font-weight: 600; padding: 10px 28px; border-radius: 999px; border: none; background: #3C3489; color: #EEEDFE; cursor: pointer; transition: all 0.15s; }
+.draw-btn:hover { background: #534AB7; transform: translateY(-1px); }
 .draw-btn:active { transform: scale(0.97); }
-.count { font-size: 0.78rem; color: var(--color-text-secondary); }
-.empty { text-align: center; padding: 2.5rem 1rem; color: var(--color-text-secondary); font-size: 0.9rem; }
-.card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1.1rem 1.1rem 0.9rem; animation: fi 0.3s ease; }
-@keyframes fi { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
-.badge { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; }
-.b-cin { background: #EEEDFE; color: #3C3489; }
-.b-spt { background: #E1F5EE; color: #0F6E56; }
-.b-mus { background: #FAECE7; color: #993C1D; }
-.b-his { background: #FAEEDA; color: #854F0B; }
-.b-fic { background: #E6F1FB; color: #185FA5; }
-.ch { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 0.8rem; border-bottom: 0.5px solid var(--color-border-tertiary); margin-bottom: 0.8rem; }
-.av { width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
-.av-cin { background: #EEEDFE; }
-.av-spt { background: #E1F5EE; }
-.av-mus { background: #FAECE7; }
-.av-his { background: #FAEEDA; }
-.av-fic { background: #E6F1FB; }
-.cn { font-size: 1.25rem; font-weight: 500; color: var(--color-text-primary); line-height: 1.2; }
-.cr { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 2px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin-bottom: 0.8rem; }
-.field { display: flex; flex-direction: column; gap: 1px; }
-.field.full { grid-column: 1/-1; }
-.fl { font-size: 0.66rem; color: var(--color-text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
-.fv { font-size: 0.81rem; color: var(--color-text-primary); line-height: 1.35; }
-.tgs { margin-bottom: 0.7rem; }
-.tl { font-size: 0.66rem; color: var(--color-text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
-.tlist { display: flex; flex-wrap: wrap; gap: 4px; }
-.tag { font-size: 0.71rem; padding: 2px 8px; border-radius: 999px; border: 0.5px solid var(--color-border-secondary); color: var(--color-text-secondary); }
-.bot { display: flex; align-items: center; gap: 8px; padding-top: 0.6rem; border-top: 0.5px solid var(--color-border-tertiary); }
-.dl { font-size: 0.66rem; color: var(--color-text-tertiary); font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
-.stars { display: flex; gap: 3px; }
-.st { width: 13px; height: 13px; border-radius: 2px; }
-.st-on { background: #EF9F27; }
-.st-off { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); }
-.hbtn { margin-left: auto; font-size: 0.73rem; padding: 3px 9px; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); cursor: pointer; }
-.hbtn:hover { background: var(--color-background-secondary); }
-.hint { margin-top: 0.5rem; background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.45rem 0.7rem; font-size: 0.79rem; color: var(--color-text-secondary); font-style: italic; display: none; }
-.hint.on { display: block; }
+.count { font-size: 0.73rem; color: var(--color-text-tertiary,#888); background: var(--color-background-secondary,#f5f5f3); border: 0.5px solid var(--color-border-tertiary,#ddd); padding: 4px 10px; border-radius: 999px; }
+.empty { text-align: center; padding: 3rem 1rem; color: var(--color-text-tertiary,#888); font-size: 0.87rem; border: 0.5px dashed var(--color-border-tertiary,#ddd); border-radius: 12px; }
+
+/* CARD */
+.card { background: var(--color-background-primary,#fff); border: 0.5px solid var(--color-border-tertiary,#ddd); border-radius: 16px; overflow: hidden; animation: ci 0.28s ease; }
+@keyframes ci { from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);} }
+
+.card-header { padding: 1rem 1.1rem 0.9rem; border-bottom: 0.5px solid var(--color-border-tertiary,#ddd); display: flex; gap: 13px; align-items: flex-start; }
+.av { width: 56px; height: 56px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.65rem; flex-shrink: 0; }
+.av-cin{background:#EEEDFE;} .av-spt{background:#E1F5EE;} .av-mus{background:#FAECE7;} .av-his{background:#FAEEDA;} .av-fic{background:#E6F1FB;}
+.badge-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 5px; }
+.cat-badge { font-size: 0.61rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.07em; }
+.b-cin{background:#EEEDFE;color:#3C3489;} .b-spt{background:#E1F5EE;color:#0F6E56;} .b-mus{background:#FAECE7;color:#993C1D;} .b-his{background:#FAEEDA;color:#854F0B;} .b-fic{background:#E6F1FB;color:#185FA5;}
+.real-pill { font-size: 0.61rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+.real-y{background:#EAF3DE;color:#3B6D11;} .real-n{background:#E6F1FB;color:#185FA5;}
+.stars { display: flex; gap: 2px; margin-left: 2px; }
+.st { width: 9px; height: 9px; border-radius: 2px; }
+.st-on{background:#EF9F27;} .st-off{background:var(--color-background-secondary,#f5f5f3); border:0.5px solid #ddd;}
+.card-name { font-size: 1.25rem; font-weight: 600; color: var(--color-text-primary,#111); line-height: 1.15; }
+.card-role { font-size: 0.77rem; color: var(--color-text-secondary,#555); margin-top: 2px; }
+.card-aka { font-size: 0.73rem; color: var(--color-text-tertiary,#888); margin-top: 2px; font-style: italic; }
+
+/* TABS */
+.tabs { display: flex; border-bottom: 0.5px solid var(--color-border-tertiary,#ddd); overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { font-size: 0.72rem; font-weight: 600; padding: 8px 13px; cursor: pointer; color: var(--color-text-secondary,#555); border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.15s; user-select: none; background: none; border-top: none; border-left: none; border-right: none; }
+.tab.on { color: var(--color-text-primary,#111); border-bottom-color: #3C3489; }
+.tab:hover:not(.on) { color: var(--color-text-primary,#111); }
+
+.panel { display: none; padding: 0.9rem 1.1rem; }
+.panel.on { display: block; }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; margin-bottom: 0.85rem; }
+.ii { display: flex; flex-direction: column; gap: 1px; }
+.ii.full { grid-column: 1/-1; }
+.il { font-size: 0.59rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-tertiary,#888); }
+.iv { font-size: 0.8rem; color: var(--color-text-primary,#111); line-height: 1.38; }
+.iv.m { color: var(--color-text-secondary,#555); }
+
+.quote-box { background: var(--color-background-secondary,#f5f5f3); border-left: 3px solid #3C3489; border-radius: 0 8px 8px 0; padding: 0.55rem 0.7rem; margin-bottom: 0.7rem; font-size: 0.79rem; color: var(--color-text-secondary,#555); font-style: italic; line-height: 1.45; }
+.quote-ctx { display: block; font-size: 0.65rem; font-style: normal; font-weight: 700; color: var(--color-text-tertiary,#888); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.sl { font-size: 0.59rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-tertiary,#888); margin-bottom: 5px; }
+.tags-wrap { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; border: 0.5px solid var(--color-border-secondary,#ccc); color: var(--color-text-secondary,#555); }
+
+.anec-list { display: flex; flex-direction: column; gap: 8px; }
+.anec { display: flex; gap: 8px; font-size: 0.79rem; color: var(--color-text-secondary,#555); line-height: 1.4; }
+.anec-dot { font-size: 0.75rem; color: #3C3489; flex-shrink: 0; margin-top: 2px; }
+
+.tl { display: flex; flex-direction: column; }
+.tl-row { display: flex; gap: 11px; }
+.tl-left { display: flex; flex-direction: column; align-items: center; }
+.tl-dot { width: 8px; height: 8px; border-radius: 50%; background: #3C3489; flex-shrink: 0; margin-top: 5px; }
+.tl-line { width: 1px; background: var(--color-border-tertiary,#ddd); flex: 1; margin: 2px 0; min-height: 8px; }
+.tl-row:last-child .tl-line { display: none; }
+.tl-body { padding-bottom: 10px; }
+.tl-y { font-size: 0.63rem; font-weight: 700; color: var(--color-text-tertiary,#888); text-transform: uppercase; letter-spacing: 0.05em; }
+.tl-e { font-size: 0.79rem; color: var(--color-text-secondary,#555); line-height: 1.35; }
+
+.q-list { display: flex; flex-direction: column; gap: 5px; }
+.q-row { display: flex; align-items: flex-start; gap: 7px; font-size: 0.79rem; color: var(--color-text-secondary,#555); line-height: 1.38; }
+.q-b { font-size: 0.6rem; font-weight: 700; background: #EEEDFE; color: #3C3489; border-radius: 4px; padding: 1px 5px; flex-shrink: 0; margin-top: 2px; }
+.q-note { font-size: 0.7rem; color: var(--color-text-tertiary,#888); margin-bottom: 7px; line-height: 1.4; }
+
+.card-footer { padding: 0.7rem 1.1rem; border-top: 0.5px solid var(--color-border-tertiary,#ddd); display: flex; align-items: center; gap: 8px; }
+.hint-btn { font-size: 0.72rem; font-weight: 600; padding: 5px 11px; border-radius: 8px; border: 0.5px solid var(--color-border-secondary,#ccc); background: transparent; color: var(--color-text-secondary,#555); cursor: pointer; flex-shrink: 0; }
+.hint-btn:hover { background: var(--color-background-secondary,#f5f5f3); }
+.hint-box { font-size: 0.77rem; color: var(--color-text-secondary,#555); font-style: italic; flex: 1; display: none; padding: 4px 8px; background: var(--color-background-secondary,#f5f5f3); border-radius: 8px; line-height: 1.42; }
+.hint-box.on { display: block; }
+.next-btn { margin-left: auto; font-size: 0.72rem; font-weight: 600; padding: 5px 11px; border-radius: 8px; border: 0.5px solid var(--color-border-secondary,#ccc); background: transparent; color: var(--color-text-primary,#111); cursor: pointer; flex-shrink: 0; }
+.next-btn:hover { background: var(--color-background-secondary,#f5f5f3); }
 </style>
 
-<h2 class="sr-only">Jeu Qui suis-je — fiches personnages pour animation camping</h2>
-<div class="app">
-  <div class="title">Qui suis-je ? 🏕️</div>
-  <div class="subtitle">Jeu d'animation camping · Oui / Non</div>
-  <div class="rules"><b>Règles :</b> L'anim pioche une carte et garde le nom secret. Les vacanciers posent des questions, l'anim répond <b>OUI</b> ou <b>NON</b> seulement. Premier à trouver gagne ! Utilisez l'indice si personne ne trouve après 10 questions.</div>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-title">Qui suis-je ? 🏕️</div>
+    <div class="hero-sub">Jeu animation camping · Questions Oui / Non</div>
+  </div>
+  <div class="rules"><b>Règles :</b> L'anim pioche une fiche et garde le nom secret. Les vacanciers posent des questions, l'anim répond <b>OUI</b> ou <b>NON</b> uniquement. Utilisez les onglets pour naviguer dans la fiche. Indice si personne ne trouve après 10 questions !</div>
   <div class="cats">
-    <button class="cbt c-all" onclick="setCat('all')">Tout</button>
-    <button class="cbt c-cin" onclick="setCat('cin')">Cinema / TV</button>
-    <button class="cbt c-spt" onclick="setCat('spt')">Sport</button>
-    <button class="cbt c-mus" onclick="setCat('mus')">Musique</button>
-    <button class="cbt c-his" onclick="setCat('his')">Histoire</button>
-    <button class="cbt c-fic" onclick="setCat('fic')">Fiction</button>
+    <button class="cbt c-all" data-cat="all">Tout</button>
+    <button class="cbt c-cin" data-cat="cin">🎬 Cinéma / TV</button>
+    <button class="cbt c-spt" data-cat="spt">⚽ Sport</button>
+    <button class="cbt c-mus" data-cat="mus">🎵 Musique</button>
+    <button class="cbt c-his" data-cat="his">📜 Histoire</button>
+    <button class="cbt c-fic" data-cat="fic">🧙 Fiction</button>
   </div>
   <div class="controls">
-    <button class="draw-btn" onclick="draw()">Piocher une fiche</button>
-    <span class="count" id="cnt"></span>
+    <button class="draw-btn" id="drawBtn">🃏 Piocher une fiche</button>
+    <span class="count" id="cnt">—</span>
   </div>
-  <div id="zone"><div class="empty">Selectionne une categorie et pioche une fiche !</div></div>
+  <div id="zone"><div class="empty">Sélectionne une catégorie et pioche une fiche pour commencer !</div></div>
 </div>
 
 <script>
-var D = [
-  {cat:"cin",em:"🎬",name:"Hermione Granger",role:"Sorciere / Etudiante a Poudlard",origin:"Royaume-Uni (fiction)",era:"Annees 2000",genre:"Feminin",real:false,known:"Saga Harry Potter",tags:["sorciere","magie","livre","film","jeunesse"],diff:2,hint:"Meilleure eleve de sa classe, elle connait toujours la reponse."},
-  {cat:"cin",em:"🎬",name:"Dark Vador",role:"Seigneur Sith",origin:"Galaxie lointaine (fiction)",era:"Annees 70-80",genre:"Masculin",real:false,known:"Star Wars",tags:["vilain","espace","sabre laser","masque","SF"],diff:1,hint:"Son souffle mecanique est l'un des sons les plus reconnus du cinema."},
-  {cat:"cin",em:"🎬",name:"Marilyn Monroe",role:"Actrice / Icone pop",origin:"Etats-Unis",era:"Annees 50-60",genre:"Feminin",real:true,known:"Certains l'aiment chaud, Les Hommes preferent les blondes",tags:["actrice","blonde","glamour","chanteuse","icone"],diff:2,hint:"Elle a chante Happy Birthday au president Kennedy."},
-  {cat:"cin",em:"🎬",name:"Jack Sparrow",role:"Capitaine pirate",origin:"Caraibes (fiction)",era:"Annees 2000",genre:"Masculin",real:false,known:"Pirates des Caraibes",tags:["pirate","bateau","rum","aventure","film"],diff:1,hint:"Il se promene avec une boussole qui ne pointe pas le nord."},
-  {cat:"cin",em:"🎬",name:"Simba",role:"Roi lion / Prince",origin:"Afrique (fiction)",era:"Annees 90",genre:"Masculin",real:false,known:"Le Roi Lion (Disney)",tags:["disney","lion","royaute","anime","chant"],diff:1,hint:"Il a fui apres la mort de son pere avant de revenir pour reprendre son trone."},
-  {cat:"cin",em:"🎬",name:"Walter White",role:"Professeur de chimie devenu baron de la drogue",origin:"Nouveau-Mexique, USA (fiction)",era:"Annees 2000-2010",genre:"Masculin",real:false,known:"Breaking Bad",tags:["serie","chimie","criminel","calvitie"],diff:3,hint:"Il a commence a fabriquer de la drogue pour payer son traitement contre le cancer."},
-  {cat:"spt",em:"⚽",name:"Zinedine Zidane",role:"Footballeur / Entraineur",origin:"France (Marseille)",era:"1990-2006",genre:"Masculin",real:true,known:"Real Madrid, Equipe de France, Ballon d'Or",tags:["foot","champion du monde","legende","entraineur"],diff:1,hint:"Il a mis fin a sa carriere sur un coup de tete en finale de Coupe du Monde."},
-  {cat:"spt",em:"⚽",name:"Serena Williams",role:"Joueuse de tennis",origin:"Etats-Unis",era:"1995-2022",genre:"Feminin",real:true,known:"23 titres du Grand Chelem",tags:["tennis","Grand Chelem","championne","US Open"],diff:2,hint:"Elle a remporte un tournoi du Grand Chelem alors qu'elle etait enceinte."},
-  {cat:"spt",em:"⚽",name:"Michael Jordan",role:"Basketteur",origin:"Etats-Unis",era:"1984-2003",genre:"Masculin",real:true,known:"Chicago Bulls, 6x champion NBA",tags:["basket","NBA","Nike","Air Jordan","champion"],diff:1,hint:"Ses chaussures ont donne naissance a la marque Air Jordan."},
-  {cat:"spt",em:"⚽",name:"Usain Bolt",role:"Sprinter / Recordman du monde",origin:"Jamaique",era:"2002-2017",genre:"Masculin",real:true,known:"100m, 200m, triple double aux JO",tags:["sprint","record","Jamaique","JO","vitesse"],diff:1,hint:"Il est le seul homme a avoir detenu en meme temps les records du 100m et 200m."},
-  {cat:"spt",em:"⚽",name:"Kylian Mbappe",role:"Attaquant / Footballeur",origin:"France (Bondy)",era:"2016-present",genre:"Masculin",real:true,known:"PSG, Real Madrid, equipe de France",tags:["foot","vitesse","champion du monde","France"],diff:1,hint:"Il a donne l'integralite de sa prime de champion du monde a une association."},
-  {cat:"mus",em:"🎵",name:"Michael Jackson",role:"Chanteur / Roi de la Pop",origin:"Etats-Unis",era:"1964-2009",genre:"Masculin",real:true,known:"Thriller, Beat It, Billie Jean",tags:["pop","danse","moonwalk","icone","roi"],diff:1,hint:"Sa danse signature le moonwalk a ete montree pour la premiere fois a la TV en 1983."},
-  {cat:"mus",em:"🎵",name:"Edith Piaf",role:"Chanteuse / La Mome",origin:"France (Paris)",era:"1930-1963",genre:"Feminin",real:true,known:"La Vie en rose, Non je ne regrette rien",tags:["chanson francaise","Paris","voix","moineau"],diff:2,hint:"Elle a ete surnommee la Mome, ce qui signifie moineau en argot parisien."},
-  {cat:"mus",em:"🎵",name:"Freddie Mercury",role:"Chanteur / Frontman de Queen",origin:"Zanzibar / Royaume-Uni",era:"1970-1991",genre:"Masculin",real:true,known:"Bohemian Rhapsody, We Will Rock You",tags:["rock","Queen","voix","scene","moustache"],diff:2,hint:"Il a fonde le groupe Queen et est celebre pour ses performances sceniques spectaculaires."},
-  {cat:"mus",em:"🎵",name:"Taylor Swift",role:"Chanteuse / Compositrice",origin:"Etats-Unis",era:"2006-present",genre:"Feminin",real:true,known:"Shake It Off, Anti-Hero, Eras Tour",tags:["pop","country","fans","albums"],diff:1,hint:"Ses fans s'appellent les Swifties et elle cache des messages dans ses albums."},
-  {cat:"his",em:"📜",name:"Napoleon Bonaparte",role:"General / Empereur de France",origin:"France (Corse)",era:"1769-1821",genre:"Masculin",real:true,known:"Empire francais, Code civil, guerres napoleoniennes",tags:["empire","guerre","france","histoire","corse"],diff:1,hint:"On lui prete a tort d'etre tres petit, c'etait une erreur de conversion de mesures."},
-  {cat:"his",em:"📜",name:"Cleopatre",role:"Reine d'Egypte",origin:"Egypte (Alexandrie)",era:"69-30 av. J.-C.",genre:"Feminin",real:true,known:"Jules Cesar, Marc Antoine, Egypte antique",tags:["egypte","reine","antiquite","pharaon"],diff:2,hint:"Elle etait polyglotte et parlait au moins neuf langues differentes."},
-  {cat:"his",em:"📜",name:"Albert Einstein",role:"Physicien / Scientifique",origin:"Allemagne / Etats-Unis",era:"1879-1955",genre:"Masculin",real:true,known:"E=mc2, theorie de la relativite, prix Nobel",tags:["science","physique","genie","Nobel","relativite"],diff:1,hint:"Il a emigre aux Etats-Unis pour fuir le regime nazi en Allemagne."},
-  {cat:"his",em:"📜",name:"Marie Curie",role:"Physicienne / Chimiste",origin:"Pologne / France",era:"1867-1934",genre:"Feminin",real:true,known:"Radioactivite, 2 prix Nobel (physique et chimie)",tags:["science","Nobel","radioactivite","femme","pionnier"],diff:1,hint:"Elle est la seule personne a avoir remporte deux prix Nobel dans deux sciences differentes."},
-  {cat:"fic",em:"🧙",name:"Harry Potter",role:"Sorcier / L'Elu",origin:"Royaume-Uni (fiction)",era:"Annees 90-2000",genre:"Masculin",real:false,known:"Saga Harry Potter (J.K. Rowling)",tags:["sorcier","Poudlard","cicatrice","baguette","Voldemort"],diff:1,hint:"Il est ne le 31 juillet, meme jour que son autrice J.K. Rowling."},
-  {cat:"fic",em:"🧙",name:"Sherlock Holmes",role:"Detektive prive / Genie logique",origin:"Angleterre (fiction)",era:"Epoque victorienne",genre:"Masculin",real:false,known:"Arthur Conan Doyle, Le Chien des Baskerville",tags:["detective","pipe","Watson","mystere","deduction"],diff:2,hint:"Son adresse 221B Baker Street a Londres est aujourd'hui un musee."},
-  {cat:"fic",em:"🧙",name:"Elsa",role:"Reine aux pouvoirs de glace",origin:"Arendelle (fiction)",era:"Annees 2010",genre:"Feminin",real:false,known:"La Reine des Neiges (Disney)",tags:["disney","glace","magie","chanson","reine"],diff:1,hint:"Sa chanson phare a ete traduite dans plus de 42 langues."},
-  {cat:"fic",em:"🧙",name:"Batman",role:"Justicier / Milliardaire masque",origin:"Gotham City (fiction)",era:"Depuis 1939",genre:"Masculin",real:false,known:"DC Comics, films Tim Burton et Nolan",tags:["super-heros","masque","nuit","riche","gadgets"],diff:1,hint:"Il n'a aucun super-pouvoir, seulement sa fortune, son intelligence et sa condition physique."},
-  {cat:"fic",em:"🧙",name:"Asterix",role:"Guerrier gaulois / Heros",origin:"Gaule (fiction)",era:"Depuis 1959",genre:"Masculin",real:false,known:"BD Goscinny et Uderzo",tags:["gaulois","BD","potion magique","humour","romains"],diff:2,hint:"Sa force vient d'une potion magique preparee par le druide Panoramix."}
+(function() {
+
+var CARDS = [
+  {cat:"cin",em:"🎬",name:"Hermione Granger",aka:"La meilleure élève de Poudlard",role:"Sorcière / Étudiante",origin:"Angleterre, Royaume-Uni",era:"Années 1990-2000",genre:"Féminin",real:false,known:"Saga Harry Potter — 7 livres, 8 films",universe:"Harry Potter (J.K. Rowling)",appearance:"Cheveux bruns bouclés, toujours un livre, uniforme Gryffondor",nationality:"Britannique (fictive)",language:"Anglais, Fourchelang (comprend)",powers:"Sorts, potions, Retourneur de Temps, patronus loutre",allies:"Harry Potter, Ron Weasley, Dumbledore, Luna Lovegood",enemies:"Voldemort, Draco Malefoy, Prof. Ombrage",quote:"C'est Levi-O-sa, pas Levio-SA.",quote_ctx:"En corrigeant Ron en cours de vol",anecdotes:["Née de parents moldus dentistes — aucun pouvoir magique dans la famille","Elle a utilisé un Retourneur de Temps pour assister à deux cours en même temps","Elle a fondé l'ADAM : Association pour la Défense des Elfes de Maison","Jouée par Emma Watson dans les 8 films de la saga"],tl:[{y:"1991",e:"Entre à Poudlard en 1ère année"},{y:"1994",e:"Utilise le Retourneur de Temps"},{y:"1998",e:"Bataille finale de Poudlard"},{y:"2017",e:"Devient Ministre de la Magie (romans bonus)"}],questions:["Est-ce un personnage fictif ?","Est-ce une femme ?","A-t-elle des pouvoirs magiques ?","Va-t-elle dans une école spéciale ?","Est-elle connue pour son intelligence ?","A-t-elle deux amis très proches ?","Apparaît-elle dans des films ?"],tags:["magie","Poudlard","livre","Gryffondor","film"],diff:2,hint:"Son patronus est une loutre. Elle a été jouée par Emma Watson et connait toujours la réponse."},
+
+  {cat:"cin",em:"🎬",name:"Dark Vador",aka:"Le Seigneur des Ténèbres / Anakin Skywalker",role:"Seigneur Sith / Antagoniste",origin:"Planète Tatooine — galaxie lointaine (fiction)",era:"1977 – présent",genre:"Masculin",real:false,known:"Star Wars — 9 films de la saga principale",universe:"Star Wars (George Lucas)",appearance:"Armure noire intégrale, masque respiratoire, grande silhouette imposante, sabre laser rouge",nationality:"Sith (galactique fictif)",language:"Galactique basic",powers:"Force, étranglement à distance, télékinesie, sabre laser rouge",allies:"Empereur Palpatine, stormtroopers, Grand Moff Tarkin",enemies:"Luke Skywalker (son fils), Leia Organa (sa fille), Obi-Wan Kenobi",quote:"Luke... je suis ton père.",quote_ctx:"Révélation choc dans L'Empire contre-attaque (1980)",anecdotes:["Son vrai nom est Anakin Skywalker — il a basculé du côté obscur par amour","Sa voix iconique est celle de l'acteur James Earl Jones","Le souffle mécanique a été créé par le designer sonore Ben Burtt avec un régulateur de plongée","À la fin, il se sacrifie pour sauver son fils Luke"],tl:[{y:"1977",e:"Apparaît dans Le Nouvel Espoir"},{y:"1980",e:"Révèle être le père de Luke"},{y:"1999-2005",e:"Sa jeunesse montrée dans la prélogie"},{y:"1983",e:"Se rachète — meurt en sauvant Luke"}],questions:["Est-ce un personnage fictif ?","Est-ce un homme ?","Est-il le méchant principal ?","Porte-t-il un masque en permanence ?","Vit-il dans l'espace ?","Utilise-t-il une arme lumineuse ?","A-t-il des enfants dans l'histoire ?"],tags:["Star Wars","Sith","masque","sabre laser","espace"],diff:1,hint:"Son souffle mécanique est reconnu dans le monde entier. Il révèle être le père du héros."},
+
+  {cat:"cin",em:"🎬",name:"Marilyn Monroe",aka:"La Bombe blonde / Norma Jeane Mortenson",role:"Actrice / Chanteuse / Icône",origin:"Los Angeles, Californie, USA",era:"1950 – 1962",genre:"Féminin",real:true,known:"Les Hommes préfèrent les blondes, Certains l'aiment chaud",universe:"Hollywood âge d'or",appearance:"Blonde platine ondulée, grain de beauté, robe blanche célèbre sur bouche de métro",nationality:"Américaine",language:"Anglais",powers:"Charisme, chant, jeu d'acteur, présence magnétique unique",allies:"Arthur Miller (3e mari), Frank Sinatra, Clark Gable",enemies:"Studios hollywoodiens, presse à scandale",quote:"Si vous ne pouvez pas gérer mon pire, vous ne méritez pas mon meilleur.",quote_ctx:"Citation attribuée à Marilyn Monroe",anecdotes:["Son vrai nom était Norma Jeane Mortenson — enfance très difficile en famille d'accueil","Elle a chanté Happy Birthday au président Kennedy en 1962 d'une façon très sensuelle","Elle a épousé le joueur de baseball Joe DiMaggio et l'écrivain Arthur Miller","Décédée à 36 ans dans des circonstances encore mystérieuses"],tl:[{y:"1926",e:"Naissance à Los Angeles"},{y:"1953",e:"Les Hommes préfèrent les blondes — succès mondial"},{y:"1962",e:"Chante Happy Birthday à Kennedy"},{y:"1962",e:"Décès à 36 ans"}],questions:["Est-ce une vraie personne ?","Est-ce une femme ?","Était-elle actrice ?","Était-elle américaine ?","Vivait-elle dans les années 50-60 ?","Est-elle décédée ?","Était-elle très célèbre pour son apparence ?"],tags:["actrice","blonde","Hollywood","glamour","icône"],diff:2,hint:"Elle a chanté Happy Birthday de façon mémorable au président Kennedy en 1962."},
+
+  {cat:"cin",em:"🎬",name:"Jack Sparrow",aka:"Capitaine Jack Sparrow",role:"Pirate / Aventurier / Capitaine",origin:"Caraïbes — XVIIIe siècle (fiction)",era:"Films 2003 – 2017",genre:"Masculin",real:false,known:"Pirates des Caraïbes — 5 films Disney",universe:"Pirates des Caraïbes (Disney)",appearance:"Chapeau tricorne, eye-liner, dreadlocks à perles, démarche titubante, vêtements en loques",nationality:"Pirate apatride",language:"Anglais (très particulier)",powers:"Ruse extrême, chance incroyable, navigation, escrime",allies:"Will Turner, Elizabeth Swann, le Black Pearl (son navire adoré)",enemies:"Davy Jones, Barbossa (parfois), Lord Cutler Beckett",quote:"Pourquoi est-ce que le rhum est toujours fini ?",quote_ctx:"Découvrant que les réserves ont été brûlées par Elizabeth",anecdotes:["Sa boussole magique ne pointe pas le nord mais vers ce qu'on désire le plus","Johnny Depp s'est inspiré du rockeur Keith Richards des Rolling Stones pour le jouer","Le Black Pearl est son navire — soi-disant le plus rapide des Caraïbes","Il a survécu à Davy Jones, au Kraken et à la mort plusieurs fois"],tl:[{y:"2003",e:"La Malédiction du Black Pearl — 1er film"},{y:"2006",e:"Le Coffre du Mort — affronte le Kraken"},{y:"2007",e:"Jusqu'au bout du monde"},{y:"2017",e:"La Vengeance de Salazar — 5e film"}],questions:["Est-ce un personnage fictif ?","Est-ce un homme ?","Est-il un pirate ?","Navigue-t-il sur les mers ?","A-t-il un navire très célèbre ?","Aime-t-il une boisson en particulier ?","A-t-il une démarche très particulière ?"],tags:["pirate","rhum","Black Pearl","Caraïbes","aventure"],diff:1,hint:"Sa boussole ne pointe pas le nord mais vers ce qu'on désire. Il demande toujours où est le rhum."},
+
+  {cat:"cin",em:"🎬",name:"Simba",aka:"Le Roi Lion / Le Prince héritier",role:"Roi des lions / Prince",origin:"Terres du Souvenir — Afrique (fiction)",era:"Disney 1994 – présent",genre:"Masculin",real:false,known:"Le Roi Lion (Disney 1994, remake 2019)",universe:"Le Roi Lion (Disney)",appearance:"Lionceau maladroit enfant, lion adulte à grande crinière rousse",nationality:"Africain fictif",language:"Lion (film d'animation)",powers:"Force royale, rugissement, maîtrise du territoire",allies:"Nala (amie d'enfance / reine), Timon (suricate), Pumbaa (phacochère), Rafiki le sorcier",enemies:"Scar (son oncle traître), les hyènes Shenzi, Banzaï et Ed",quote:"Hakuna Matata !",quote_ctx:"Philosophie de vie de Timon et Pumbaa — sans soucis !",anecdotes:["Hakuna Matata signifie littéralement 'Pas de souci' en swahili","L'histoire est directement inspirée de Hamlet de Shakespeare","Son oncle Scar a assassiné Mufasa, son père, et lui a fait croire que c'était sa faute","Le film a rapporté 968 millions de dollars au box-office en 1994"],tl:[{y:"1994",e:"Sortie — succès historique au cinéma"},{y:"1994",e:"Simba fuit après la mort de Mufasa"},{y:"1994",e:"Retour et victoire sur Scar"},{y:"2019",e:"Remake en images de synthèse"}],questions:["Est-ce un personnage fictif ?","Est-ce un animal ?","Vit-il en Afrique ?","Est-ce un film Disney ?","A-t-il perdu son père dans l'histoire ?","A-t-il un oncle méchant ?","Chante-t-il dans le film ?"],tags:["Disney","lion","Afrique","roi","animé"],diff:1,hint:"Son oncle Scar a tué son père Mufasa. Il dit Hakuna Matata avec ses amis Timon et Pumbaa."},
+
+  {cat:"spt",em:"⚽",name:"Zinédine Zidane",aka:"Zizou",role:"Footballeur / Entraîneur",origin:"Marseille (La Castellane), France",era:"1994 – 2006 (joueur)",genre:"Masculin",real:true,known:"Real Madrid, Équipe de France, Ballon d'Or 1998, 3 LDC entraîneur",universe:"Football mondial",appearance:"Crâne rasé, silhouette élégante, technique incomparable, regard intense",nationality:"Français (origines algériennes kabyles)",language:"Français, espagnol, arabe",powers:"Dribble, vision du jeu, coup franc dévastateur, talonnade, contrôle oriental",allies:"Thierry Henry, Ronaldo R9, Luís Figo, Roberto Carlos",enemies:"Marco Materazzi (provocation en finale 2006)",quote:"Il ne m'a pas dit des choses gentilles, croyez-moi.",quote_ctx:"À propos du coup de tête sur Materazzi en 2006",anecdotes:["A marqué deux têtes en finale de Coupe du Monde 1998 contre le Brésil (3-0)","Son coup de tête sur Materazzi en finale 2006 reste l'image la plus vue du football","Triple champion de la Ligue des Champions comme entraîneur du Real Madrid","Né dans une cité de Marseille d'une famille d'immigrés algériens — parcours emblématique"],tl:[{y:"1994",e:"Débuts en équipe de France"},{y:"1998",e:"Champion du Monde — 2 têtes en finale"},{y:"2002",e:"Ballon d'Or — meilleur joueur du monde"},{y:"2006",e:"Coup de tête en finale — retraite"}],questions:["Est-ce une vraie personne ?","Est-ce un homme ?","Est-il footballeur ?","Est-il français ?","A-t-il gagné la Coupe du Monde ?","Est-il devenu entraîneur après ?","A-t-il fait un coup de tête célèbre ?"],tags:["football","France","Ballon d'Or","Real Madrid","légende"],diff:1,hint:"Il a terminé sa carrière sur un coup de tête en finale de Coupe du Monde 2006 contre Materazzi."},
+
+  {cat:"spt",em:"⚽",name:"Serena Williams",aka:"La Reine du tennis",role:"Joueuse de tennis professionnelle",origin:"Compton, Californie, USA",era:"1995 – 2022",genre:"Féminin",real:true,known:"23 titres du Grand Chelem, US Open × 6, Wimbledon × 7",universe:"Tennis mondial",appearance:"Silhouette athlétique très puissante, tenues colorées et audacieuses sur le court",nationality:"Américaine",language:"Anglais, notions de français",powers:"Service à 200 km/h, revers, mental d'acier, retournements de match",allies:"Venus Williams (sœur), coach Patrick Mouratoglou",enemies:"Pressions médiatiques, blessures chroniques",quote:"Je n'ai jamais perdu un match. J'ai juste manqué de temps.",quote_ctx:"Citation attribuée à Serena Williams",anecdotes:["A remporté l'Open d'Australie 2017 alors qu'elle était enceinte de 2 mois","Elle et sa sœur Venus ont dominé le tennis féminin mondial pendant 20 ans","A lancé une marque de mode après sa carrière : S by Serena","Son père Richard l'a entraînée depuis l'âge de 3 ans — biopic film King Richard (2021)"],tl:[{y:"1995",e:"Débuts professionnels à 14 ans"},{y:"1999",e:"1er Grand Chelem — US Open"},{y:"2017",e:"Open d'Australie gagnée enceinte"},{y:"2022",e:"Retraite officielle"}],questions:["Est-ce une vraie personne ?","Est-ce une femme ?","Est-elle sportive ?","Joue-t-elle au tennis ?","Est-elle américaine ?","A-t-elle une sœur également célèbre ?","A-t-elle remporté beaucoup de titres ?"],tags:["tennis","Grand Chelem","USA","championne","Venus"],diff:2,hint:"Elle et sa sœur Venus ont dominé le tennis 20 ans. Elle a gagné enceinte de 2 mois en 2017."},
+
+  {cat:"spt",em:"⚽",name:"Usain Bolt",aka:"Lightning Bolt / L'Éclair de la Jamaïque",role:"Sprinter / Recordman du monde",origin:"Trelawny, Jamaïque",era:"2002 – 2017",genre:"Masculin",real:true,known:"100m en 9s58, 200m en 19s19, triple double JO 2008-2012-2016",universe:"Athlétisme mondial",appearance:"1m95 très grand pour un sprinter, pose flèche après chaque victoire, sourire immense",nationality:"Jamaïcain",language:"Anglais, créole jamaïcain",powers:"Accélération fulgurante, foulée géante (~2m80), endurance explosive",allies:"Coach Glen Mills, équipe de Jamaïque",enemies:"Ses propres records — il les bat lui-même",quote:"Je m'endors le soir en sachant que je suis le plus rapide du monde.",quote_ctx:"En conférence de presse après un record",anecdotes:["À Pékin 2008, il a célébré avant la ligne d'arrivée ET a quand même battu le record du monde","Sa foulée mesure ~2m80 — il fait beaucoup moins de pas que ses adversaires malgré sa vitesse","Il a essayé le football professionnel après sa retraite d'athlète (en Australie)","Son régime alimentaire aux JO 2008 à Pékin : principalement des nuggets de poulet (100 par jour)"],tl:[{y:"2002",e:"Débuts professionnels à 15 ans"},{y:"2008",e:"Triple or JO Pékin — records 100m et 200m"},{y:"2012",e:"Triple or JO Londres — confirmé légende"},{y:"2017",e:"Retraite après les Mondiaux de Londres"}],questions:["Est-ce une vraie personne ?","Est-ce un homme ?","Est-il sportif ?","Court-il très vite ?","Vient-il des Caraïbes ?","A-t-il un surnom lié à la foudre ?","A-t-il gagné plusieurs médailles d'or olympiques ?"],tags:["sprint","record","Jamaïque","JO","foudre"],diff:1,hint:"Il est le seul à avoir détenu simultanément les records du 100m et 200m. Sa pose en flèche est iconique."},
+
+  {cat:"spt",em:"⚽",name:"Kylian Mbappé",aka:"Kyky / Le Kid de Bondy",role:"Attaquant / Capitaine équipe de France",origin:"Bondy, Seine-Saint-Denis, France",era:"2016 – présent",genre:"Masculin",real:true,known:"PSG, Real Madrid, équipe de France — Champion du Monde 2018",universe:"Football mondial",appearance:"Silhouette filiforme et rapide, visage jeune, célébration bras croisés sur la poitrine",nationality:"Français (origines algériennes et camerounaises)",language:"Français, espagnol, anglais, arabe",powers:"Vitesse explosive (top à 36 km/h), dribble, frappe, sang-froid face au but",allies:"Neymar (PSG), équipe de France, Cristiano Ronaldo (modèle)",enemies:"Pression médiatique, attendus énormes",quote:"Je rêvais de jouer au Réal Madrid depuis enfant.",quote_ctx:"Lors de sa présentation au Real Madrid en 2024",anecdotes:["Champion du Monde à 19 ans — a inscrit un triplé en finale 2022 contre l'Argentine","Il a donné l'intégralité de sa prime de Champion du Monde à une asso caritative","Enfant, il avait une photo de Cristiano Ronaldo dans sa chambre","Transféré au Real Madrid en 2024 — transfert libre record"],tl:[{y:"2016",e:"Débuts pro à Monaco à 17 ans"},{y:"2018",e:"Champion du Monde à 19 ans"},{y:"2022",e:"Triplé en finale de Coupe du Monde"},{y:"2024",e:"Rejoint le Real Madrid en transfert libre"}],questions:["Est-ce une vraie personne ?","Est-ce un homme ?","Est-il footballeur ?","Est-il français ?","A-t-il gagné la Coupe du Monde ?","Est-il encore actif aujourd'hui ?","Est-il connu pour sa vitesse ?"],tags:["football","France","vitesse","Bondy","Real Madrid"],diff:1,hint:"Champion du Monde à 19 ans, il a inscrit un triplé en finale 2022. Joue au Real Madrid depuis 2024."},
+
+  {cat:"mus",em:"🎵",name:"Michael Jackson",aka:"Le Roi de la Pop / MJ",role:"Chanteur / Danseur / Producteur",origin:"Gary, Indiana, USA",era:"1964 – 2009",genre:"Masculin",real:true,known:"Thriller (album le + vendu au monde), Beat It, Billie Jean, Smooth Criminal",universe:"Pop / RnB / Soul mondial",appearance:"Fedora noir, gant blanc à strass, chaussettes blanches, veste militaire à épaulettes",nationality:"Américain",language:"Anglais",powers:"Moonwalk, voix de haute contre, mise en scène de concerts spectaculaires",allies:"Quincy Jones (producteur), ses frères (Jackson 5), Paul McCartney",enemies:"Presse à scandale, procédures judiciaires (acquitté en 2005)",quote:"Avant de juger ma vie ou mon caractère, mettez-vous dans mes chaussures.",quote_ctx:"Citation de Michael Jackson",anecdotes:["Thriller est l'album le plus vendu de TOUS les temps — plus de 70 millions d'exemplaires","Le moonwalk a été montré pour la première fois à la TV en 1983 lors du show Motown 25","Il possédait un ranch appelé Neverland avec un zoo privé et des manèges","A commencé sa carrière dans les Jackson 5 à seulement 5 ans"],tl:[{y:"1964",e:"Débuts avec les Jackson 5 à 5 ans"},{y:"1982",e:"Album Thriller — succès planétaire"},{y:"1983",e:"Invente le moonwalk à la TV"},{y:"2009",e:"Décès à 50 ans à Los Angeles"}],questions:["Est-ce une vraie personne ?","Est-ce un homme ?","Est-il chanteur ?","Est-il américain ?","Est-il décédé ?","Est-il connu pour une danse très particulière ?","A-t-il sorti un album devenu le plus vendu du monde ?"],tags:["pop","moonwalk","Thriller","icône","danse"],diff:1,hint:"Thriller est l'album le plus vendu de tous les temps. Il a inventé le moonwalk en 1983 à la TV."},
+
+  {cat:"mus",em:"🎵",name:"Freddie Mercury",aka:"The Showman / Farrokh Bulsara",role:"Chanteur / Compositeur / Frontman de Queen",origin:"Zanzibar (Tanzanie) → Londres, Royaume-Uni",era:"1970 – 1991",genre:"Masculin",real:true,known:"Bohemian Rhapsody, We Will Rock You, Don't Stop Me Now, We Are the Champions",universe:"Rock britannique — Queen",appearance:"Moustache emblématique, body blanc sur scène, justaucorps, présence scénique écrasante",nationality:"Britannique (origines indiennes / persanes / parsi)",language:"Anglais, gujarati",powers:"Tessiture vocale de 4 octaves, performance scénique unique, piano et composition",allies:"Brian May (guitare), Roger Taylor (batterie), John Deacon (basse) — Queen",enemies:"Sa maladie (VIH diagnostiqué en 1987)",quote:"Je suis gay comme un daffodil, mon cher.",quote_ctx:"À un journaliste curieux de sa vie privée",anecdotes:["Bohemian Rhapsody dure 6 minutes — jugé invendable par les maisons de disques en 1975","Son concert Live Aid en 1985 est considéré la meilleure performance live de l'histoire du rock","Il était aussi pianiste accompli, formé à la musique classique dès 7 ans","Né Farrokh Bulsara à Zanzibar en 1946 — a changé son nom pour Freddie Mercury"],tl:[{y:"1970",e:"Formation de Queen à Londres"},{y:"1975",e:"Bohemian Rhapsody — révolution musicale"},{y:"1985",e:"Live Aid — performance légendaire"},{y:"1991",e:"Décès à 45 ans des suites du SIDA"}],questions:["Est-ce une vraie personne ?","Est-ce un homme ?","Faisait-il partie d'un groupe ?","Est-il britannique ?","Est-il décédé ?","Sa voix était-elle exceptionnellement puissante ?","A-t-il composé des chansons très célèbres ?"],tags:["rock","Queen","Live Aid","voix","moustache"],diff:2,hint:"Il a composé Bohemian Rhapsody (6 minutes). Son concert Live Aid 1985 est le meilleur de l'histoire."},
+
+  {cat:"mus",em:"🎵",name:"Édith Piaf",aka:"La Môme Piaf / La Voix de Paris",role:"Chanteuse / Icône de la chanson française",origin:"Paris, France",era:"1935 – 1963",genre:"Féminin",real:true,known:"La Vie en rose, Non je ne regrette rien, L'Hymne à l'amour",universe:"Chanson française classique",appearance:"Petite silhouette (1m47), robe noire sobre, gestes expressifs, regard intense",nationality:"Française",language:"Français",powers:"Voix dramatique incomparable, interprétation émotionnelle poignante",allies:"Yves Montand (qu'elle a lancé), Marcel Cerdan (boxeur, grand amour)",enemies:"Alcool et morphine (dépendances), accidents, deuils multiples",quote:"Non, rien de rien... Non, je ne regrette rien.",quote_ctx:"Sa chanson la plus célèbre, encore aujourd'hui",anecdotes:["Surnommée la Môme car 'môme' signifie moineau en argot parisien — elle était toute petite","Son grand amour Marcel Cerdan (boxeur champion du monde) est mort dans un crash d'avion","Elle a lancé la carrière d'Yves Montand en l'invitant sur scène","Décédée à 47 ans d'un cancer du foie, épuisée par une vie très difficile"],tl:[{y:"1915",e:"Naissance à Paris"},{y:"1935",e:"Débuts comme chanteuse de rue à Paris"},{y:"1946",e:"La Vie en rose — succès mondial"},{y:"1963",e:"Décès à 47 ans"}],questions:["Est-ce une vraie personne ?","Est-ce une femme ?","Est-elle chanteuse ?","Est-elle française ?","Est-elle décédée ?","Chantait-elle en français ?","Avait-elle une toute petite silhouette ?"],tags:["chanson française","Paris","voix","moineau","légende"],diff:2,hint:"Surnommée la Môme (moineau en argot). Elle chante La Vie en rose et Non je ne regrette rien."},
+
+  {cat:"mus",em:"🎵",name:"Taylor Swift",aka:"T-Swift / The Eras Queen",role:"Chanteuse / Compositrice / Productrice",origin:"West Reading, Pennsylvanie, USA",era:"2006 – présent",genre:"Féminin",real:true,known:"Shake It Off, Anti-Hero, Love Story, Eras Tour (tournée la + rentable de l'histoire)",universe:"Pop / Country américaine",appearance:"Blonde, look soigné et preppy, performeuse spectaculaire avec costumes changeants",nationality:"Américaine",language:"Anglais",powers:"Composition très personnelle, storytelling, connexion émotionnelle avec ses fans",allies:"Les Swifties (ses fans dévoués), ses amies célèbres (Selena Gomez...)",enemies:"Kanye West (conflit public célèbre), Scooter Braun (rachat de ses masters)",quote:"Shake it off — secoue tout ça et avance.",quote_ctx:"Refrain de sa chanson Shake It Off (2014)",anecdotes:["Elle cache des messages secrets (Easter eggs) dans ses clips et pochettes pour ses fans Swifties","L'Eras Tour est la tournée musicale la plus rentable de l'histoire — plus de 2 milliards de dollars","Elle a racheté et réenregistré tous ses anciens albums pour reprendre ses droits musicaux","A commencé comme chanteuse country à Nashville à seulement 14 ans"],tl:[{y:"2006",e:"Premier album country à 16 ans"},{y:"2014",e:"Passage à la pop — album 1989"},{y:"2023",e:"Eras Tour — tournée record mondiale"},{y:"2024",e:"The Tortured Poets Department — album N°11"}],questions:["Est-ce une vraie personne ?","Est-ce une femme ?","Est-elle chanteuse ?","Est-elle américaine ?","Est-elle encore active aujourd'hui ?","Ses fans ont-ils un nom particulier ?","A-t-elle fait une tournée mondiale récemment ?"],tags:["pop","Swifties","Eras Tour","albums","Nashville"],diff:1,hint:"Ses fans s'appellent les Swifties. L'Eras Tour est la tournée la plus rentable de l'histoire musicale."},
+
+  {cat:"his",em:"📜",name:"Napoléon Bonaparte",aka:"Le Petit Caporal / L'Ogre de Corse",role:"Général / Premier Consul / Empereur des Français",origin:"Ajaccio, Corse, France",era:"1769 – 1821",genre:"Masculin",real:true,known:"Empire français, Code civil, bataille d'Austerlitz, conquête de l'Europe",universe:"Histoire de France / Europe napoléonienne",appearance:"Bicorne caractéristique, redingote grise, main dans le gilet — portrait de Jacques-Louis David",nationality:"Français (né corse, italophone à la naissance)",language:"Français (avec accent corse), corse, notions d'italien",powers:"Stratégie militaire de génie, leadership charismatique, réformes administratives profondes",allies:"Joséphine (1ère femme), maréchaux Ney, Murat, Davout, Soult",enemies:"Wellington (Waterloo), Nelson (Trafalgar), Tsar Alexandre 1er",quote:"Impossible n'est pas français.",quote_ctx:"Lettre au ministre Dejean, 1813",anecdotes:["Il mesurait 1m68 — taille normale pour l'époque — confusion avec mesures anglaises (5 pieds 2 pouces anglais)","Exilé deux fois : île d'Elbe (1814) puis Sainte-Hélène (1815) où il mourut en 1821","Le Code civil napoléonien est encore la base du droit français et de nombreux pays aujourd'hui","Battu définitivement à la bataille de Waterloo (Belgique) en juin 1815"],tl:[{y:"1769",e:"Naissance à Ajaccio, Corse"},{y:"1804",e:"Se couronne Empereur à Notre-Dame de Paris"},{y:"1812",e:"Désastreuse campagne de Russie"},{y:"1821",e:"Mort en exil sur l'île de Sainte-Hélène"}],questions:["Est-ce une vraie personne ?","Est-ce un homme ?","Était-il un chef d'État ?","Était-il français ?","A-t-il vécu il y a plus de 100 ans ?","Était-il militaire et stratège ?","Est-il associé à une île célèbre ?"],tags:["Empire","France","Corse","stratège","Code civil"],diff:1,hint:"Il s'est couronné lui-même Empereur en 1804. Il est mort en exil sur l'île de Sainte-Hélène en 1821."},
+
+  {cat:"his",em:"📜",name:"Marie Curie",aka:"Madame Curie / La Dame du Radium",role:"Physicienne / Chimiste / Pionnière",origin:"Varsovie, Pologne → Paris, France",era:"1867 – 1934",genre:"Féminin",real:true,known:"Radioactivité, découverte polonium et radium, 2 prix Nobel (physique 1903, chimie 1911)",universe:"Science mondiale",appearance:"Femme en blouse blanche, chignon sobre, laboratoire encombré, regard déterminé",nationality:"Polonaise naturalisée française",language:"Polonais, français, russe, allemand",powers:"Physique et chimie théorique, rigueur absolue, persévérance face aux discriminations",allies:"Pierre Curie (mari et co-découvreur), Henri Becquerel",enemies:"Académie des Sciences française (refusait les femmes jusqu'en 1962)",quote:"Rien dans la vie n'est à craindre, seulement à comprendre.",quote_ctx:"Citation de Marie Curie sur la science",anecdotes:["Seule personne à avoir gagné deux prix Nobel dans deux disciplines scientifiques différentes","Ses carnets de laboratoire sont ENCORE radioactifs aujourd'hui — consultables avec combinaison de protection","Elle a nommé le polonium en hommage à sa Pologne natale (annexée et disparue des cartes)","Son exposition prolongée aux rayonnements radioactifs a causé sa mort par aplasie médullaire"],tl:[{y:"1867",e:"Naissance à Varsovie, Pologne"},{y:"1898",e:"Découverte du polonium et du radium"},{y:"1903",e:"Prix Nobel de Physique (avec Pierre)"},{y:"1911",e:"Prix Nobel de Chimie — seule doublement nobélisée"},{y:"1934",e:"Décès — aplasie médullaire due à la radioactivité"}],questions:["Est-ce une vraie personne ?","Est-ce une femme ?","Était-elle scientifique ?","Était-elle européenne ?","A-t-elle gagné un prix Nobel ?","A-t-elle gagné plusieurs prix Nobel ?","Son travail était-il lié aux rayonnements ?"],tags:["science","Nobel","radioactivité","physique","chimie"],diff:1,hint:"Seule personne à avoir gagné 2 prix Nobel dans 2 sciences différentes. Ses carnets sont encore radioactifs."},
+
+  {cat:"his",em:"📜",name:"Albert Einstein",aka:"Le génie aux cheveux fous",role:"Physicien théoricien / Humaniste",origin:"Ulm, Allemagne → Princeton, USA",era:"1879 – 1955",genre:"Masculin",real:true,known:"E=mc², théorie de la relativité restreinte et générale, prix Nobel de physique 1921",universe:"Science mondiale",appearance:"Cheveux blancs ébouriffés, moustache, vieux pull, look très décontracté",nationality:"Allemand naturalisé américain (apatride un temps)",language:"Allemand, anglais, notions de français",powers:"Physique théorique, mathématiques avancées, pensée abstraite révolutionnaire",allies:"Niels Bohr (débat amical), Marie Curie (contemporaine admirée), Mileva Maric (1ère femme)",enemies:"Régime nazi (persécution), certains physiciens opposés à la mécanique quantique",quote:"L'imagination est plus importante que la connaissance.",quote_ctx:"Interview pour le Saturday Evening Post, 1929",anecdotes:["Il a proposé la théorie de la relativité à 26 ans — en travaillant à l'Office des brevets de Berne","Il a quitté l'Allemagne en 1933 pour fuir le nazisme — sa maison fut confisquée","Son cerveau a été prélevé à son décès et étudié scientifiquement sans son consentement","Il a refusé la présidence de l'État d'Israël en 1952"],tl:[{y:"1879",e:"Naissance à Ulm, Allemagne"},{y:"1905",e:"Année miraculeuse — 4 articles fondateurs dont E=mc²"},{y:"1921",e:"Prix Nobel de Physique"},{y:"1955",e:"Décès à Princeton, USA"}],questions:["Est-ce une vraie personne ?","Est-ce un homme ?","Était-il scientifique ?","Était-il allemand ?","A-t-il gagné un prix Nobel ?","Est-il connu pour une formule très célèbre ?","Avait-il une coiffure particulière et reconnaissable ?"],tags:["physique","relativité","Nobel","génie","Allemagne"],diff:1,hint:"Il a découvert E=mc² à 26 ans et a fui l'Allemagne nazie. Ses cheveux blancs ébouriffés sont iconiques."},
+
+  {cat:"fic",em:"🧙",name:"Harry Potter",aka:"Le Survivant / L'Élu / Le Garçon qui a survécu",role:"Sorcier / Étudiant à Poudlard",origin:"Godric's Hollow, Angleterre (fiction)",era:"Romans des années 90-2000",genre:"Masculin",real:false,known:"Saga J.K. Rowling — 7 livres, 8 films, parcs à thème Universal",universe:"Harry Potter (J.K. Rowling)",appearance:"Cheveux noirs ébouriffés, lunettes rondes, cicatrice en éclair sur le front, uniforme Gryffondor",nationality:"Britannique fictif",language:"Anglais, Fourchelang (parle aux serpents)",powers:"Magie, Expelliarmus, patronus cerf, Fourchelang, lien mental avec Voldemort",allies:"Hermione Granger, Ron Weasley, Dumbledore, Sirius Black (parrain), Hedwige (chouette)",enemies:"Voldemort / Lord Voldemort, Bellatrix Lestrange, Drago Malefoy, Dolores Ombrage",quote:"Je suis le fils de Lily et James Potter — et je n'ai pas peur de toi.",quote_ctx:"Face à Voldemort lors de la bataille finale",anecdotes:["Né le 31 juillet — même date que son autrice J.K. Rowling","Sa cicatrice en éclair est le symbole le plus reconnu de la littérature jeunesse mondiale","J.K. Rowling a écrit le 1er livre dans un café d'Édimbourg sans le sou, sur de petits cartons","Le studio Harry Potter à Londres accueille des millions de visiteurs chaque année"],tl:[{y:"1991",e:"Découvre qu'il est sorcier — entre à Poudlard"},{y:"1994",e:"Participe au Tournoi des Trois Sorciers"},{y:"1997",e:"Voldemort reprend du pouvoir"},{y:"1998",e:"Bataille de Poudlard — victoire finale"}],questions:["Est-ce un personnage fictif ?","Est-ce un homme ?","A-t-il des pouvoirs magiques ?","Fréquente-t-il une école spéciale ?","A-t-il une cicatrice célèbre sur le front ?","A-t-il un ennemi très puissant dont le nom fait peur ?","Parle-t-il aux serpents ?"],tags:["sorcier","Poudlard","cicatrice","baguette","Gryffondor"],diff:1,hint:"Cicatrice en éclair sur le front, il parle aux serpents. Né le même jour que J.K. Rowling."},
+
+  {cat:"fic",em:"🧙",name:"Batman",aka:"Bruce Wayne / Le Chevalier Noir / Le Gardien de Gotham",role:"Justicier masqué / Milliardaire / Détective",origin:"Gotham City, USA (fiction)",era:"DC Comics depuis 1939",genre:"Masculin",real:false,known:"DC Comics, films Tim Burton (1989), trilogie Nolan (2005-2012), The Batman (2022)",universe:"DC Comics / Univers DC",appearance:"Costume noir intégral, cape, masque avec oreilles en pointe, ceinture utilitaire jaune",nationality:"Américain fictif (Gotham City)",language:"Anglais, + 8 langues (arts martiaux asiatiques)",powers:"Aucun super-pouvoir — fortune colossale, intelligence de génie, arts martiaux, gadgets high-tech",allies:"Alfred (majordome dévoué), Robin, Commissioner Gordon, Oracle / Batgirl",enemies:"Joker, Pingouin, Double-Face, Poison Ivy, Bane",quote:"Je suis Batman.",quote_ctx:"Sa réplique culte — face à n'importe quel criminel",anecdotes:["Ses parents Thomas et Martha Wayne ont été assassinés devant lui enfant — trauma fondateur de tout","La Batmobile est l'une des voitures de fiction les plus célèbres au monde","Il n'a AUCUN super-pouvoir — c'est ce qui le rend unique parmi les super-héros","Le Joker est son ennemi le plus iconique — son opposé philosophique total"],tl:[{y:"1939",e:"Créé par Bob Kane et Bill Finger (DC Comics)"},{y:"1989",e:"Film Tim Burton avec Michael Keaton"},{y:"2005-2012",e:"Trilogie Nolan — The Dark Knight"},{y:"2022",e:"The Batman avec Robert Pattinson"}],questions:["Est-ce un personnage fictif ?","Est-ce un homme ?","Est-il un super-héros ?","A-t-il des super-pouvoirs ?","Lutte-t-il contre le crime la nuit ?","Est-il très riche dans l'histoire ?","A-t-il un ennemi clown très célèbre ?"],tags:["DC Comics","Gotham","super-héros","masque","Joker"],diff:1,hint:"Son vrai nom est Bruce Wayne. Il n'a aucun super-pouvoir — seulement fortune et intelligence. Son ennemi : le Joker."},
+
+  {cat:"fic",em:"🧙",name:"Elsa",aka:"La Reine des Neiges / La Reine de Glace",role:"Reine d'Arendelle / Héroïne Disney",origin:"Arendelle (fiction — inspiré Norvège)",era:"Disney depuis 2013",genre:"Féminin",real:false,known:"La Reine des Neiges (Disney 2013), La Reine des Neiges 2 (2019)",universe:"La Reine des Neiges (Disney)",appearance:"Longue robe bleu glacier, tresse blonde unique sur l'épaule, couronne de givre, yeux bleus perçants",nationality:"Arendelloise fictive (style scandinave)",language:"Anglais (VF : Anaïs Delva)",powers:"Crée de la glace et de la neige à volonté, construit des palais de glace entiers",allies:"Anna (sœur cadette adorée), Olaf (bonhomme de neige magique), Kristoff, Sven le renne",enemies:"Prince Hans (traître révélé), ses propres peurs et émotions refoulées",quote:"Libérée, délivrée !",quote_ctx:"Sa chanson iconique — Let It Go en anglais, Oscar de la meilleure chanson",anecdotes:["Let It Go a été traduit en 42 langues et a remporté l'Oscar de la meilleure chanson originale","La Reine des Neiges a rapporté 1,28 milliard de dollars — record Disney de l'époque","Elle est inspirée de La Reine des Neiges d'Hans Christian Andersen (1844)","Son merchandise (jouets, robes) a généré des milliards — rupture de stock mondiale en 2013"],tl:[{y:"2013",e:"La Reine des Neiges — sortie, succès historique"},{y:"2014",e:"Oscar meilleure chanson originale (Let It Go)"},{y:"2019",e:"La Reine des Neiges 2 — 1,45 milliard de $"},{y:"2023",e:"Annonce officielle de La Reine des Neiges 3"}],questions:["Est-ce un personnage fictif ?","Est-ce une femme ?","A-t-elle des pouvoirs liés au froid ?","Est-ce un film d'animation Disney ?","A-t-elle une sœur dans l'histoire ?","A-t-elle une chanson très célèbre ?","Son film a-t-il sorti une suite ?"],tags:["Disney","glace","Arendelle","Let It Go","animé"],diff:1,hint:"Elle chante Libérée Délivrée (Let It Go) et crée de la glace. Sa sœur s'appelle Anna. Oscar 2014."},
+
+  {cat:"fic",em:"🧙",name:"Astérix",aka:"Le petit guerrier gaulois",role:"Guerrier gaulois / Héros de BD",origin:"Village gaulois résistant (Bretagne armoricaine, fiction)",era:"BD depuis 1959 (Goscinny & Uderzo)",genre:"Masculin",real:false,known:"Série de BD franco-belge — traduite en + de 100 langues",universe:"Astérix (Goscinny & Uderzo)",appearance:"Petite taille, grosses moustaches blondes, casque ailé, bouclier, braies rayées",nationality:"Gaulois fictif",language:"Gaulois (dans la BD), latin (les Romains), langues des peuples visités",powers:"Force surhumaine grâce à la potion magique de Panoramix — temporaire",allies:"Obélix (ami inséparable), Panoramix (druide), Idéfix (chien d'Obélix), chef Abraracourcix",enemies:"Jules César, les soldats romains des camps environnants",quote:"Ces Romains sont fous !",quote_ctx:"Réplique récurrente d'Obélix après chaque bagarre",anecdotes:["Le village gaulois résiste encore et toujours à l'envahisseur romain — seul coin libre de Gaule","Les noms se terminent en -ix pour les Gaulois — jeu de mots permanent dans toute la série","La série a été traduite en plus de 100 langues dont le latin et l'alsacien","Les albums contiennent des clins d'œil culturels et politiques pour les adultes cachés dans les blagues"],tl:[{y:"1959",e:"1ère apparition dans le journal Pilote"},{y:"1961",e:"1er album : Astérix le Gaulois"},{y:"1977",e:"Décès de Goscinny — Uderzo continue seul"},{y:"2013",e:"Reprise par Ferri et Conrad jusqu'aujourd'hui"}],questions:["Est-ce un personnage fictif ?","Est-ce un homme ?","Vit-il dans l'Antiquité ?","Se bat-il contre des Romains ?","Apparaît-il dans une bande dessinée ?","Boit-il une potion pour avoir de la force ?","Son meilleur ami est-il très grand et très fort ?"],tags:["BD","Gaulois","Obélix","potion","Romains"],diff:2,hint:"Il boit la potion de Panoramix pour être fort. Son meilleur ami Obélix est tombé dedans étant petit."}
 ];
 
-var cat = 'all';
+var currentCat = 'all';
 var used = [];
 
+function getPool() {
+  return CARDS.filter(function(c, i) {
+    return (currentCat === 'all' || c.cat === currentCat) && used.indexOf(i) === -1;
+  });
+}
+
+function updateCount() {
+  var pool = getPool();
+  var total = CARDS.filter(function(c) { return currentCat === 'all' || c.cat === currentCat; }).length;
+  document.getElementById('cnt').textContent = pool.length + ' / ' + total + ' restantes';
+}
+
 function setCat(c) {
-  cat = c;
+  currentCat = c;
   used = [];
   document.querySelectorAll('.cbt').forEach(function(b) {
-    b.classList.toggle('dim', !b.classList.contains('c-' + c) && c !== 'all');
+    b.classList.toggle('dim', c !== 'all' && b.getAttribute('data-cat') !== c);
   });
   document.getElementById('zone').innerHTML = '<div class="empty">Pioche une fiche !</div>';
   updateCount();
 }
 
-function pool() {
-  return D.filter(function(d, i) {
-    return (cat === 'all' || d.cat === cat) && used.indexOf(i) === -1;
-  });
-}
-
-function updateCount() {
-  var p = pool();
-  var total = D.filter(function(d) { return cat === 'all' || d.cat === cat; }).length;
-  document.getElementById('cnt').textContent = p.length + ' / ' + total + ' restantes';
-}
-
 function draw() {
-  var p = pool();
-  if (p.length === 0) {
+  var pool = getPool();
+  if (pool.length === 0) {
     used = [];
-    document.getElementById('zone').innerHTML = '<div class="empty">Toutes les fiches jouees ! Le paquet est remelange.</div>';
+    document.getElementById('zone').innerHTML = '<div class="empty">🎉 Toutes les fiches jouées ! Paquet remélangé — pioche à nouveau !</div>';
     updateCount();
     return;
   }
-  var pick = p[Math.floor(Math.random() * p.length)];
-  used.push(D.indexOf(pick));
-  renderCard(pick);
+  var idx = Math.floor(Math.random() * pool.length);
+  var card = pool[idx];
+  used.push(CARDS.indexOf(card));
+  renderCard(card);
   updateCount();
 }
 
+function switchTab(tabId, el) {
+  var card = document.querySelector('.card');
+  card.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('on'); });
+  card.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('on'); });
+  el.classList.add('on');
+  document.getElementById(tabId).classList.add('on');
+}
+
+function toggleHint() {
+  var box = document.getElementById('hintBox');
+  var btn = document.getElementById('hintBtn');
+  box.classList.toggle('on');
+  btn.textContent = box.classList.contains('on') ? '🙈 Cacher l\'indice' : '💡 Indice';
+}
+
 function renderCard(p) {
+  var catNames = {cin:'Cinéma / TV', spt:'Sport', mus:'Musique', his:'Histoire', fic:'Fiction'};
   var stars = '';
   for (var i = 0; i < 3; i++) stars += '<div class="st ' + (i < p.diff ? 'st-on' : 'st-off') + '"></div>';
   var tags = p.tags.map(function(t) { return '<span class="tag">' + t + '</span>'; }).join('');
-  var hid = 'h' + Date.now();
-  var catLabel = {cin:'Cinema / TV', spt:'Sport', mus:'Musique', his:'Histoire', fic:'Fiction'}[p.cat];
+  var anecs = p.anecdotes.map(function(a) {
+    return '<div class="anec"><span class="anec-dot">✦</span><span>' + a + '</span></div>';
+  }).join('');
+  var tlHtml = p.tl.map(function(t) {
+    return '<div class="tl-row"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-y">' + t.y + '</div><div class="tl-e">' + t.e + '</div></div></div>';
+  }).join('');
+  var qs = p.questions.map(function(q) {
+    return '<div class="q-row"><span class="q-b">?</span>' + q + '</div>';
+  }).join('');
+
   document.getElementById('zone').innerHTML =
     '<div class="card">' +
-      '<span class="badge b-' + p.cat + '">' + p.em + ' ' + catLabel + '</span>' +
-      '<div class="ch">' +
+
+      // HEADER
+      '<div class="card-header">' +
         '<div class="av av-' + p.cat + '">' + p.em + '</div>' +
-        '<div><div class="cn">' + p.name + '</div><div class="cr">' + p.role + '</div></div>' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="badge-row">' +
+            '<span class="cat-badge b-' + p.cat + '">' + p.em + ' ' + catNames[p.cat] + '</span>' +
+            '<span class="real-pill ' + (p.real ? 'real-y' : 'real-n') + '">' + (p.real ? '✅ Réel' : '🎭 Fiction') + '</span>' +
+            '<div class="stars">' + stars + '</div>' +
+          '</div>' +
+          '<div class="card-name">' + p.name + '</div>' +
+          '<div class="card-role">' + p.role + '</div>' +
+          (p.aka ? '<div class="card-aka">' + p.aka + '</div>' : '') +
+        '</div>' +
       '</div>' +
-      '<div class="grid">' +
-        '<div class="field"><span class="fl">Origine</span><span class="fv">' + p.origin + '</span></div>' +
-        '<div class="field"><span class="fl">Epoque</span><span class="fv">' + p.era + '</span></div>' +
-        '<div class="field"><span class="fl">Genre</span><span class="fv">' + p.genre + '</span></div>' +
-        '<div class="field"><span class="fl">Reel ?</span><span class="fv">' + (p.real ? 'Oui, personne reelle' : 'Non, personnage fictif') + '</span></div>' +
-        '<div class="field full"><span class="fl">Connu(e) pour</span><span class="fv">' + p.known + '</span></div>' +
+
+      // TABS
+      '<div class="tabs">' +
+        '<button class="tab on" onclick="switchTab(\'tp\',this)">📋 Profil</button>' +
+        '<button class="tab" onclick="switchTab(\'ta\',this)">💡 Anecdotes</button>' +
+        '<button class="tab" onclick="switchTab(\'tt\',this)">📅 Parcours</button>' +
+        '<button class="tab" onclick="switchTab(\'tq\',this)">❓ Questions</button>' +
       '</div>' +
-      '<div class="tgs"><div class="tl">Mots-cles</div><div class="tlist">' + tags + '</div></div>' +
-      '<div class="bot">' +
-        '<span class="dl">Difficulte</span>' +
-        '<div class="stars">' + stars + '</div>' +
-        '<button class="hbtn" onclick="document.getElementById(\'' + hid + '\').classList.toggle(\'on\')">Indice</button>' +
+
+      // PANEL PROFIL
+      '<div id="tp" class="panel on">' +
+        '<div class="info-grid">' +
+          '<div class="ii"><div class="il">Origine</div><div class="iv">' + p.origin + '</div></div>' +
+          '<div class="ii"><div class="il">Époque</div><div class="iv">' + p.era + '</div></div>' +
+          '<div class="ii"><div class="il">Genre</div><div class="iv">' + p.genre + '</div></div>' +
+          '<div class="ii"><div class="il">Nationalité</div><div class="iv">' + p.nationality + '</div></div>' +
+          '<div class="ii"><div class="il">Langue(s)</div><div class="iv m">' + p.language + '</div></div>' +
+          '<div class="ii"><div class="il">Univers</div><div class="iv">' + p.universe + '</div></div>' +
+          '<div class="ii full"><div class="il">Connu(e) pour</div><div class="iv">' + p.known + '</div></div>' +
+          '<div class="ii full"><div class="il">Apparence / Style</div><div class="iv m">' + p.appearance + '</div></div>' +
+          '<div class="ii full"><div class="il">Pouvoirs / Compétences</div><div class="iv m">' + p.powers + '</div></div>' +
+          '<div class="ii"><div class="il">Alliés / Proches</div><div class="iv m">' + p.allies + '</div></div>' +
+          '<div class="ii"><div class="il">Ennemis</div><div class="iv m">' + p.enemies + '</div></div>' +
+        '</div>' +
+        '<div class="quote-box">"' + p.quote + '"<span class="quote-ctx">' + p.quote_ctx + '</span></div>' +
+        '<div class="sl" style="margin-bottom:5px">Mots-clés</div>' +
+        '<div class="tags-wrap">' + tags + '</div>' +
       '</div>' +
-      '<div class="hint" id="' + hid + '">' + p.hint + '</div>' +
+
+      // PANEL ANECDOTES
+      '<div id="ta" class="panel">' +
+        '<div class="sl" style="margin-bottom:7px">Le saviez-vous ?</div>' +
+        '<div class="anec-list">' + anecs + '</div>' +
+      '</div>' +
+
+      // PANEL PARCOURS
+      '<div id="tt" class="panel">' +
+        '<div class="sl" style="margin-bottom:7px">Grandes étapes</div>' +
+        '<div class="tl">' + tlHtml + '</div>' +
+      '</div>' +
+
+      // PANEL QUESTIONS
+      '<div id="tq" class="panel">' +
+        '<div class="sl" style="margin-bottom:4px">Questions OUI / NON pour guider les vacanciers</div>' +
+        '<div class="q-note">Utilisez ces questions si les joueurs bloquent ou pour relancer le jeu.</div>' +
+        '<div class="q-list">' + qs + '</div>' +
+      '</div>' +
+
+      // FOOTER
+      '<div class="card-footer">' +
+        '<button class="hint-btn" id="hintBtn" onclick="toggleHint()">💡 Indice</button>' +
+        '<div class="hint-box" id="hintBox">' + p.hint + '</div>' +
+        '<button class="next-btn" id="nextBtn">Suivante →</button>' +
+      '</div>' +
+
     '</div>';
+
+  document.getElementById('nextBtn').addEventListener('click', draw);
 }
 
+// Wire up category buttons
+document.querySelectorAll('.cbt').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    setCat(this.getAttribute('data-cat'));
+  });
+});
+
+// Wire up main draw button
+document.getElementById('drawBtn').addEventListener('click', draw);
+
 updateCount();
+
+})();
 </script>
